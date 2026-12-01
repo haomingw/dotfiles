@@ -24,6 +24,7 @@ zsh_plugins=(
   "zdharma-continuum/history-search-multi-word"
 )
 
+# shellcheck disable=SC1090
 safe_source() { if [[ -s "$1" ]]; then source "$1"; fi }
 
 for ff in "$APP_PATH"/common/*; do
@@ -33,16 +34,6 @@ done
 # shellcheck disable=SC1090
 source "$APP_PATH/utils.sh"
 safe_source ~/.work.zsh
-
-############################ SETUP FUNCTIONS
-
-print_select_menu() {
-  local prev="$PS3"
-  PS3=""
-  # dummy select
-  echo toto | select _ in "${options[@]}"; do break; done
-  PS3="$prev"
-}
 
 ############################ MAIN FUNCTIONS
 
@@ -221,7 +212,8 @@ select_setup() {
 
 confirm_finish() {
   # shellcheck disable=SC2015
-  confirm "Do you want to continue?" && print_select_menu || bye
+  # select reprints the menu when REPLY is empty
+  confirm "Do you want to continue?" && REPLY= || bye
 }
 
 main() {

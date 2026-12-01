@@ -817,26 +817,7 @@ config_terminal() {
   msg "Setting up Alacritty"
   lnif "$app_path/alacritty" "$HOME/.config/alacritty"
 
-  msg "Setting up WezTerm"
-  [ -L "$HOME/.config/wezterm" ] || rm -rf "$HOME/.config/wezterm"
-  lnif "$app_path/wezterm" "$HOME/.config/wezterm"
-
   is_macos || return 0
-
-  local repo="wez/wezterm"
-  local url version current=
-  version=$(download_stdout "https://github.com/$repo/tags" | grep -o "wez.*.zip" | grep -oE "20[a-z0-9\-]+" | head -n1)
-  url="$repo/releases/download/$version/WezTerm-macos-$version.zip"
-
-  # download_app WezTerm "github.com/$url" "$version"
-
-  if macos_has WezTerm; then
-    # check update and download without confirmation
-    current="$(/Applications/WezTerm.app/Contents/MacOS/wezterm --version | cut -d' ' -f2)"
-    check_update "$current" "$version" "WezTerm" || {
-      download_to "github.com/$url" ~/Downloads
-    }
-  fi
 
   repo="alacritty/alacritty"
   version=$(get_tag "$repo" | grep -oE '[0-9\.]+')
